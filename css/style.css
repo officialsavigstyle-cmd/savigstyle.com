@@ -556,6 +556,12 @@ body:has(#menu-check:checked) {
   fill: #f5a623;
 }
 
+.rating-count {
+  font-size: 0.75rem;
+  color: var(--color-gray-light);
+  margin-left: 4px;
+}
+
 .product-colors {
   display: flex;
   gap: 6px;
@@ -856,23 +862,75 @@ body:has(#menu-check:checked) {
 }
 
 .testimonial-card {
-  background-color: var(--color-beige);
+  position: relative;
+  background-color: var(--color-white);
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
-  transition: transform var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+/* Large serif quotation mark, echoing the heading typeface, as the
+   section's one signature flourish - a quiet watermark, not a decoration
+   competing with the copy. Kept inside the padding box (no overflow
+   clipping) so it never fights the card's rounded corner. */
+.testimonial-card::before {
+  content: "\201C";
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-lg);
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--color-accent);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .testimonial-card:hover {
   transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.testimonial-card .product-rating {
+  position: relative;
+  z-index: 1;
 }
 
 .testimonial-card blockquote {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-style: italic;
   line-height: 1.7;
   color: var(--color-charcoal);
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.testimonial-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-beige);
+}
+
+.testimonial-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .testimonial-card cite {
@@ -2384,6 +2442,15 @@ button,
 .review-item {
   padding: var(--space-lg) 0;
   border-bottom: 1px solid var(--color-beige);
+}
+
+.review-item.review-hidden {
+  display: none;
+}
+
+.reviews-show-more {
+  text-align: center;
+  margin-top: var(--space-lg);
 }
 
 .review-header {
